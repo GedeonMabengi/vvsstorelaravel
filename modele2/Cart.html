@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - VVS Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pixel-blue': '#0d0f2e',
+                        'pixel-purple': '#4a1d96',
+                        'pixel-teal': '#00b4b3',
+                        'pixel-pink': '#e8368f',
+                        'pixel-gray': '#1a1c38',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        /* Styles communs (pixel-bg, wallet-btn, etc.) */
+    </style>
+</head>
+<body class="bg-pixel-blue text-gray-200 font-sans min-h-screen">
+    <!-- Pixel Decorations -->
+    <!-- Header -->
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="pixel-corners relative inline-block mb-6">
+                <span class="inline-block px-6 py-3 bg-pixel-gray text-pixel-teal font-medium rounded-lg">
+                    Mon Panier
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                Votre <span class="bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">panier</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- Contenu du panier -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <!-- Liste des produits dans le panier -->
+                <div class="space-y-6 mb-12">
+                    <!-- Produit 1 -->
+                    <div class="pixel-border rounded-lg p-6 flex flex-col md:flex-row items-center">
+                        <div class="w-32 h-32 flex-shrink-0 mb-4 md:mb-0">
+                            <img src="https://images.unsplash.com/photo-1606813907291-e982f01398bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                 alt="Smartphone X-Pro" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <div class="flex-1 md:ml-6">
+                            <h3 class="text-xl font-heading font-bold mb-2">Smartphone X-Pro</h3>
+                            <p class="text-gray-300 mb-2">Écran 6.7", 128 Go, Appareil photo 48 MP</p>
+                            <p class="text-pixel-teal font-medium">599,99 €</p>
+                        </div>
+                        <div class="flex items-center mt-4 md:mt-0">
+                            <button class="px-3 py-1 bg-pixel-purple rounded-lg text-white">-</button>
+                            <span class="px-4 py-1 bg-pixel-gray rounded-lg mx-2">1</span>
+                            <button class="px-3 py-1 bg-pixel-purple rounded-lg text-white">+</button>
+                            <button class="ml-4 text-red-400 hover:text-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Autres produits -->
+                </div>
+
+                <!-- Résumé du panier -->
+                <div class="pixel-border rounded-lg p-6 bg-pixel-gray bg-opacity-40">
+                    <h2 class="text-xl font-heading font-bold mb-4">Résumé du panier</h2>
+                    <div class="flex justify-between mb-4">
+                        <span>Sous-total</span>
+                        <span>599,99 €</span>
+                    </div>
+                    <div class="flex justify-between mb-4">
+                        <span>Frais de livraison</span>
+                        <span>Gratuit</span>
+                    </div>
+                    <div class="pixel-divider my-4"></div>
+                    <div class="flex justify-between mb-6">
+                        <span class="font-bold">Total</span>
+                        <span class="font-bold">599,99 €</span>
+                    </div>
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" class="wallet-btn px-6 py-3 rounded-lg font-medium text-white w-full text-center">
+                            Passer à la caisse
+                        </a>
+                        <a href="#" class="px-6 py-3 rounded-lg font-medium text-white border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition w-full text-center">
+                            Continuer mes achats
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!-- Notification flottante (ajoute avant </head>) -->
+<div id="cart-notification"
+     class="fixed top-4 right-4 z-50 w-80 p-4 bg-pixel-gray bg-opacity-90 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 hidden">
+    <div class="flex items-start space-x-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <div>
+            <h3 class="font-heading font-bold text-white">Produit ajouté au panier !</h3>
+            <p class="text-gray-200" id="product-name-notification">Smartphone X-Pro</p>
+            <p class="text-gray-200" id="product-price-notification">599,99 €</p>
+        </div>
+    </div>
+</div>
+
+<!-- Compteur du panier dans le header (ajoute dans la section des boutons du header) -->
+<div class="relative">
+    <button class="p-3 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal hover:bg-opacity-80 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span class="cart-count absolute -top-2 -right-2 bg-pixel-pink text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+    </button>
+</div>

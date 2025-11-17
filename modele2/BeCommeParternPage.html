@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devenir partenaire - VVS Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pixel-blue': '#0d0f2e',
+                        'pixel-purple': '#4a1d96',
+                        'pixel-teal': '#00b4b3',
+                        'pixel-pink': '#e8368f',
+                        'pixel-gray': '#1a1c38',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-bg {
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3C/svg%3E");
+                background-size: 15px;
+            }
+            .pixel-border {
+                position: relative;
+                border: 2px solid transparent;
+            }
+            .pixel-border::before {
+                content: "";
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                z-index: -1;
+                background: linear-gradient(135deg, #e8368f, #4a1d96, #00b4b3);
+                mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                mask-composite: exclude;
+                -webkit-mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                padding: 2px;
+                border-radius: 0;
+            }
+            .pixel-corners::before, .pixel-corners::after {
+                content: "";
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                z-index: 10;
+            }
+            .pixel-corners::before {
+                top: 0;
+                left: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%234a1d96'/%3E%3C/svg%3E");
+            }
+            .pixel-corners::after {
+                bottom: 0;
+                right: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='8' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23e8368f'/%3E%3C/svg%3E");
+            }
+            .pixel-image-frame {
+                position: relative;
+                overflow: hidden;
+            }
+            .pixel-image-frame::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3C/svg%3E");
+                z-index: 5;
+                pointer-events: none;
+            }
+            .pixel-divider {
+                height: 2px;
+                background: repeating-linear-gradient(90deg, #00b4b3, #00b4b3 4px, transparent 4px, transparent 8px);
+            }
+            .wallet-btn {
+                background: linear-gradient(90deg, #4a1d96 0%, #e8368f 100%);
+                transition: all 0.3s ease;
+            }
+            .wallet-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(232, 54, 143, 0.4);
+            }
+            .nav-link::after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 2px;
+                background: #00b4b3;
+                transition: width 0.3s;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+            .form-input {
+                background: rgba(26, 28, 56, 0.6);
+                border: 1px solid rgba(74, 29, 150, 0.3);
+                transition: all 0.3s ease;
+            }
+            .form-input:focus {
+                border-color: rgba(0, 180, 179, 0.8);
+                box-shadow: 0 0 0 3px rgba(0, 180, 179, 0.2);
+            }
+            .benefit-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(74, 29, 150, 0.2);
+                background: rgba(26, 28, 56, 0.5);
+            }
+            .benefit-card:hover {
+                transform: translateY(-5px);
+                border-color: rgba(0, 180, 179, 0.5);
+                box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            }
+        }
+    </style>
+</head>
+<body class="bg-pixel-blue text-gray-200 font-sans min-h-screen">
+    <!-- Pixel Decorations -->
+    <div class="fixed top-20 left-5 w-6 h-6 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%228%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3C/svg%3E');"></div>
+    <div class="fixed bottom-40 right-8 w-4 h-4 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%228%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3C/svg%3E');"></div>
+
+    <!-- Header -->
+    <header class="pixel-bg border-b border-pixel-gray">
+        <div class="container mx-auto px-4 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="pixel-corners relative">
+                        <div class="pixel-border w-12 h-12 bg-pixel-purple flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Accueil</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Meilleur vente</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Dernière nouveauté</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Vente flash</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="flex flex-wrap items-center justify-center">
+                        <button class="m-2 px-5 py-2 rounded-lg font-medium text-white border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition">
+                            Se connecter
+                        </button>
+                        <button class="wallet-btn m-2 px-5 py-2 rounded-lg font-medium text-white flex items-center">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="pixel-corners relative inline-block mb-6">
+                <span class="inline-block px-6 py-3 bg-pixel-gray text-pixel-teal font-medium rounded-lg">Devenir Partenaire</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight">
+                Rejoignez notre réseau de <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">partenaires premium</span>
+            </h1>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">
+                VVS Store vous offre l'opportunité de vendre vos produits sur une plateforme haut de gamme, avec des outils et une visibilité optimale.
+            </p>
+        </div>
+    </section>
+
+    <!-- Avantages -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Pourquoi nous choisir ?</h2>
+                <div class="pixel-divider w-32 mx-auto my-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Découvrez les avantages exclusifs de notre programme partenaire.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Avantage 1 -->
+                <div class="benefit-card rounded-xl p-8 text-center">
+                    <div class="pixel-image-frame w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Visibilité maximale</h3>
+                    <p class="text-gray-300">
+                        Vos produits seront mis en avant sur notre plateforme et promus auprès de notre communauté engagée.
+                    </p>
+                </div>
+                <!-- Avantage 2 -->
+                <div class="benefit-card rounded-xl p-8 text-center">
+                    <div class="pixel-image-frame w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Outils de vente puissants</h3>
+                    <p class="text-gray-300">
+                        Bénéficiez d'un tableau de bord complet pour gérer vos ventes, stocks et performances en temps réel.
+                    </p>
+                </div>
+                <!-- Avantage 3 -->
+                <div class="benefit-card rounded-xl p-8 text-center">
+                    <div class="pixel-image-frame w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15l8-8m0 0l-8-8m8 8H4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Support dédié</h3>
+                    <p class="text-gray-300">
+                        Notre équipe est à votre disposition pour vous accompagner à chaque étape de votre partenariat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulaire d'inscription -->
+    <section class="py-16 bg-pixel-gray bg-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Devenez partenaire dès aujourd'hui</h2>
+                <div class="pixel-divider w-32 mx-auto my-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Remplissez le formulaire ci-dessous pour commencer votre aventure avec VVS Store.
+                </p>
+            </div>
+            <div class="max-w-2xl mx-auto">
+                <form class="space-y-6">
+                    <div>
+                        <label for="nom" class="block text-lg font-medium mb-2">Nom complet</label>
+                        <input type="text" id="nom" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre nom complet">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-lg font-medium mb-2">Adresse email</label>
+                        <input type="email" id="email" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre adresse email">
+                    </div>
+                    <div>
+                        <label for="entreprise" class="block text-lg font-medium mb-2">Nom de l'entreprise</label>
+                        <input type="text" id="entreprise" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Nom de votre entreprise">
+                    </div>
+                    <div>
+                        <label for="telephone" class="block text-lg font-medium mb-2">Téléphone</label>
+                        <input type="tel" id="telephone" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre numéro de téléphone">
+                    </div>
+                    <div>
+                        <label for="produits" class="block text-lg font-medium mb-2">Types de produits</label>
+                        <select id="produits" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none">
+                            <option>Électronique</option>
+                            <option>Mode</option>
+                            <option>Maison & Décoration</option>
+                            <option>Beauté</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-lg font-medium mb-2">Message</label>
+                        <textarea id="message" rows="4" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Dites-nous en plus sur vos produits et vos attentes"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="wallet-btn px-10 py-3 rounded-lg font-medium text-white text-lg">
+                            Soumettre ma demande
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Questions fréquentes</h2>
+                <div class="pixel-divider w-32 mx-auto my-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Retrouvez les réponses aux questions les plus posées par nos partenaires.
+                </p>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="pixel-border rounded-lg p-6">
+                    <h3 class="text-xl font-heading font-bold mb-3">Quels sont les critères pour devenir partenaire ?</h3>
+                    <p class="text-gray-300">
+                        Nous recherchons des partenaires proposant des produits de qualité, innovants et alignés avec notre image premium. Une sélection est effectuée après réception de votre demande.
+                    </p>
+                </div>
+                <div class="pixel-border rounded-lg p-6">
+                    <h3 class="text-xl font-heading font-bold mb-3">Quels sont les frais de partenariat ?</h3>
+                    <p class="text-gray-300">
+                        Nous appliquons une commission sur chaque vente réalisée via notre plateforme. Les détails vous seront communiqués après validation de votre candidature.
+                    </p>
+                </div>
+                <div class="pixel-border rounded-lg p-6">
+                    <h3 class="text-xl font-heading font-bold mb-3">Comment sont gérés les stocks et les livraisons ?</h3>
+                    <p class="text-gray-300">
+                        Vous gérez vos stocks via votre tableau de bord. Les livraisons peuvent être assurées par vos soins ou via nos partenaires logistiques, selon votre préférence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pixel-bg border-t border-pixel-gray pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-2 mb-6">
+                <div class="pixel-corners relative">
+                    <div class="pixel-border w-10 h-10 bg-pixel-purple flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-heading font-bold">VVS Store</h3>
+            </div>
+            <p class="text-gray-300 mb-6">
+                Plateforme premium pour l'achat et la vente de produits en ligne.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

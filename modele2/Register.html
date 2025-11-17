@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VVS Store - Boutique en Ligne Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pixel-blue': '#F2F2F2',
+                        'pixel-purple': '#4a1d96',
+                        'pixel-teal': '#00b4b3',
+                        'pixel-pink': '#e8368f',
+                        'pixel-gray': '#1a1c38',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            
+            .pixel-image-frame {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .pixel-image-frame::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3C/svg%3E");
+                z-index: 5;
+                pointer-events: none;
+            }
+
+            .pixel-divider {
+                height: 2px;
+                background: repeating-linear-gradient(90deg, #00b4b3, #00b4b3 4px, transparent 4px, transparent 8px);
+            }
+
+            .wallet-btn {
+                background: linear-gradient(90deg, #4B3FCF 0%, #9e6FeF 100%);
+                transition: all 0.3s ease;
+            }
+
+            .wallet-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px #B8B8B8;
+            }
+
+            .nav-link::after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 2px;
+                background: #00b4b3;
+                transition: width 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .product-card {
+                transition: all 0.3s ease;
+                border: 1px solid #4B3FCF;
+            }
+
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+                border-color: rgba(0, 180, 179, 0.6);
+            }
+
+            .category-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(74, 29, 150, 0.2);
+                color : #1C1C1C;
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px);
+                border-color: rgba(0, 180, 179, 0.5);
+                box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-pixel-blue text-black font-sans min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-[#B8B8B8]">
+        <div class="container mx-auto px-4 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <img src="logo.jpg" alt="" srcset="">
+                    </div>
+                </div>
+
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Meilleur vente</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Dernière nouveauté</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Vente flash</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Vendre chez VVS Store</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <div class="flex flex-wrap items-center justify-center">
+                        <button class="m-2 px-5 py-2 rounded-lg font-medium text-black border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition">
+                            Se connecter
+                        </button>
+                        <button class="wallet-btn m-2 px-5 py-2 rounded-lg font-medium text-white flex items-center">
+                            S'inscrire
+                        </button>
+                    </div>
+                    <button class="md:hidden text-pixel-teal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16">
+        <div class="container mx-auto px-4 text-center">
+            
+            <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                Rejoignez <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">VVS Store</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- Formulaire d'inscription -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-md mx-auto">
+                <div class="border-2 border-pixel-light-blue rounded-xl p-8 bg-pixel-grayx bg-opacity-40">
+                    <h2 class="text-2xl font-heading font-bold mb-6 text-center">S'inscrire</h2>
+                    <form class="space-y-6">
+                        <div>
+                            <label for="nom" class="block text-lg font-medium mb-2">Nom complet</label>
+                            <input type="text" id="nom" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre nom complet">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-lg font-medium mb-2">Adresse email</label>
+                            <input type="email" id="email" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre adresse email">
+                        </div>
+                        <div>
+                            <label for="password" class="block text-lg font-medium mb-2">Mot de passe</label>
+                            <input type="password" id="password" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Votre mot de passe">
+                        </div>
+                        <div>
+                            <label for="confirm-password" class="block text-lg font-medium mb-2">Confirmer le mot de passe</label>
+                            <input type="password" id="confirm-password" class="form-input w-full px-5 py-3 rounded-lg focus:outline-none" placeholder="Confirmez votre mot de passe">
+                        </div>
+                        <div class="flex items-center mb-4">
+                            <input id="terms" name="terms" type="checkbox" class="h-4 w-4 text-pixel-teal focus:ring-pixel-pink border-gray-300 rounded">
+                            <label for="terms" class="ml-2 block text-sm text-gray-600">
+                                J'accepte les <a href="#" class="text-pixel-teal hover:text-pixel-pink">conditions d'utilisation</a> et la <a href="#" class="text-pixel-teal hover:text-pixel-pink">politique de confidentialité</a>.
+                            </label>
+                        </div>
+                        <div>
+                            <button type="submit" class="wallet-btn px-6 py-3 rounded-lg font-medium text-[#1C1C1C] w-full text-center">
+                                S'inscrire
+                            </button>
+                        </div>
+                    </form>
+                    <div class="pixel-divider my-6"></div>
+                    <div class="text-center">
+                        <p class="text-gray-600 mb-4">Vous avez déjà un compte ?</p>
+                        <a href="#" class="m-2 px-5 py-2 rounded-lg font-medium text-[#1C1C1C] border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition inline-block">
+                            Se connecter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pixel-bg border-t border-pixel-gray pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-2 mb-6">
+                <div class="pixel-corners relative">
+                    <div class="pixel-border w-10 h-10 bg-pixel-purple flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-heading font-bold">VVS Store</h3>
+            </div>
+            <p class="text-gray-300 mb-6">
+                Plateforme premium pour l'achat et la vente de produits en ligne.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

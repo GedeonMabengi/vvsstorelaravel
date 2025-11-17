@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vente flash - VVS Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pixel-blue': '#0d0f2e',
+                        'pixel-purple': '#4a1d96',
+                        'pixel-teal': '#00b4b3',
+                        'pixel-pink': '#e8368f',
+                        'pixel-gray': '#1a1c38',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-bg {
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3C/svg%3E");
+                background-size: 15px;
+            }
+            .pixel-border {
+                position: relative;
+                border: 2px solid transparent;
+            }
+            .pixel-border::before {
+                content: "";
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                z-index: -1;
+                background: linear-gradient(135deg, #e8368f, #4a1d96, #00b4b3);
+                mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                mask-composite: exclude;
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                padding: 2px;
+                border-radius: 0;
+            }
+            .pixel-corners::before, .pixel-corners::after {
+                content: "";
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                z-index: 10;
+            }
+            .pixel-corners::before {
+                top: 0;
+                left: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%234a1d96'/%3E%3C/svg%3E");
+            }
+            .pixel-corners::after {
+                bottom: 0;
+                right: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='8' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23e8368f'/%3E%3C/svg%3E");
+            }
+            .pixel-image-frame {
+                position: relative;
+                overflow: hidden;
+            }
+            .pixel-image-frame::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3C/svg%3E");
+                z-index: 5;
+                pointer-events: none;
+            }
+            .pixel-divider {
+                height: 2px;
+                background: repeating-linear-gradient(90deg, #00b4b3, #00b4b3 4px, transparent 4px, transparent 8px);
+            }
+            .wallet-btn {
+                background: linear-gradient(90deg, #4a1d96 0%, #e8368f 100%);
+                transition: all 0.3s ease;
+            }
+            .wallet-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(232, 54, 143, 0.4);
+            }
+            .nav-link::after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 2px;
+                background: #00b4b3;
+                transition: width 0.3s;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+            .product-card {
+                transition: all 0.3s ease;
+                background: rgba(26, 28, 56, 0.7);
+                border: 1px solid rgba(74, 29, 150, 0.3);
+            }
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+                border-color: rgba(0, 180, 179, 0.6);
+            }
+            .filter-btn {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(74, 29, 150, 0.3);
+                background: rgba(26, 28, 56, 0.5);
+            }
+            .filter-btn:hover {
+                border-color: rgba(0, 180, 179, 0.6);
+                box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.2);
+            }
+            .filter-btn.active {
+                background: rgba(74, 29, 150, 0.8);
+                border-color: rgba(0, 180, 179, 0.8);
+            }
+            .flash-badge {
+                background: rgba(232, 54, 143, 0.9);
+                animation: pulse 1.5s infinite;
+            }
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(232, 54, 143, 0.7); }
+                70% { box-shadow: 0 0 0 10px rgba(232, 54, 143, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(232, 54, 143, 0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-pixel-blue text-gray-200 font-sans min-h-screen">
+    <!-- Pixel Decorations -->
+    <div class="fixed top-20 left-5 w-6 h-6 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%228%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3C/svg%3E');"></div>
+    <div class="fixed bottom-40 right-8 w-4 h-4 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%228%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3C/svg%3E');"></div>
+
+    <!-- Header -->
+    <header class="pixel-bg border-b border-pixel-gray">
+        <div class="container mx-auto px-4 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="pixel-corners relative">
+                        <div class="pixel-border w-12 h-12 bg-pixel-purple flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Accueil</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Meilleur vente</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Dernière nouveauté</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Devenir partenaire</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="flex flex-wrap items-center justify-center">
+                        <button class="m-2 px-5 py-2 rounded-lg font-medium text-white border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition">
+                            Se connecter
+                        </button>
+                        <button class="wallet-btn m-2 px-5 py-2 rounded-lg font-medium text-white flex items-center">
+                            S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barre de recherche -->
+    <div class="pixel-bg border-b border-pixel-gray py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center max-w-4xl mx-auto">
+                <div class="relative flex-1">
+                    <input type="text" placeholder="Rechercher un produit..."
+                           class="w-full px-5 py-3 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal focus:outline-none focus:ring-2 focus:ring-pixel-pink focus:border-transparent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal absolute right-4 top-3.5"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="pixel-corners relative inline-block mb-6">
+                <span class="inline-block px-6 py-3 bg-pixel-gray text-pixel-pink font-medium rounded-lg flash-badge">
+                    Vente Flash
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight">
+                Profitez de nos <br>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">offres exceptionnelles</span>
+            </h1>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto mb-8">
+                Des réductions imbattables sur une sélection de produits premium, pour une durée limitée !
+            </p>
+        </div>
+    </section>
+
+    <!-- Filtres -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white active">Tous</button>
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white">Électronique</button>
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white">Mode</button>
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white">Maison & Décoration</button>
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white">Beauté</button>
+                <button class="filter-btn px-6 py-2 rounded-lg font-medium text-white">Réduction croissante</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grille des produits en vente flash -->
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Produit 1 -->
+                <div class="product-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame relative h-64">
+                        <img src="https://images.unsplash.com/photo-1606813907291-e982f01398bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Smartphone Premium" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-pixel-pink px-3 py-1 rounded-lg text-sm font-medium flash-badge">
+                            -20%
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-pixel-purple px-2 py-1 rounded-lg text-xs font-medium">
+                            Fin dans 02:34:56
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Smartphone X-Pro</h3>
+                        <p class="text-gray-300 text-sm mb-4">Écran 6.7", 128 Go, Appareil photo 48 MP</p>
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-400 line-through mr-2">749,99 €</span>
+                            <span class="text-2xl font-bold text-white">599,99 €</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-pixel-teal font-medium">★ 4.9 (342)</span>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <a href="#" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white w-full text-center">
+                                Acheter maintenant
+                            </a>
+                            <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 2 -->
+                <div class="product-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame relative h-64">
+                        <img src="https://images.unsplash.com/photo-1546868871-759362b6af30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Casque Audio" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-pixel-pink px-3 py-1 rounded-lg text-sm font-medium flash-badge">
+                            -30%
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-pixel-purple px-2 py-1 rounded-lg text-xs font-medium">
+                            Fin dans 01:12:45
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Casque NoiseX</h3>
+                        <p class="text-gray-300 text-sm mb-4">Réduction de bruit, Bluetooth 5.2, 30h d'autonomie</p>
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-400 line-through mr-2">289,99 €</span>
+                            <span class="text-2xl font-bold text-white">199,99 €</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-pixel-teal font-medium">★ 4.9 (214)</span>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <a href="#" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white w-full text-center">
+                                Acheter maintenant
+                            </a>
+                            <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 3 -->
+                <div class="product-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame relative h-64">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Écouteurs Sans Fil" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-pixel-pink px-3 py-1 rounded-lg text-sm font-medium flash-badge">
+                            -25%
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-pixel-purple px-2 py-1 rounded-lg text-xs font-medium">
+                            Fin dans 03:56:22
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Écouteurs AirPods</h3>
+                        <p class="text-gray-300 text-sm mb-4">Son immersif, 24h d'autonomie, Étui de charge</p>
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-400 line-through mr-2">179,99 €</span>
+                            <span class="text-2xl font-bold text-white">129,99 €</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-pixel-teal font-medium">★ 4.8 (187)</span>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <a href="#" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white w-full text-center">
+                                Acheter maintenant
+                            </a>
+                            <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 4 -->
+                <div class="product-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame relative h-64">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Sac à dos" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-pixel-pink px-3 py-1 rounded-lg text-sm font-medium flash-badge">
+                            -15%
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-pixel-purple px-2 py-1 rounded-lg text-xs font-medium">
+                            Fin dans 00:45:10
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2">Sac à dos Urbain</h3>
+                        <p class="text-gray-300 text-sm mb-4">Résistant à l'eau, 20L, Compartiments organisés</p>
+                        <div class="flex items-center mb-4">
+                            <span class="text-gray-400 line-through mr-2">109,99 €</span>
+                            <span class="text-2xl font-bold text-white">89,99 €</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-pixel-teal font-medium">★ 4.7 (123)</span>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <a href="#" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white w-full text-center">
+                                Acheter maintenant
+                            </a>
+                            <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pagination -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-4">
+                <button class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-white hover:bg-opacity-80 transition">
+                    1
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-white hover:bg-opacity-80 transition">
+                    2
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-white hover:bg-opacity-80 transition">
+                    3
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-white hover:bg-opacity-80 transition">
+                    ...
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-white hover:bg-opacity-80 transition">
+                    10
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pixel-bg border-t border-pixel-gray pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-2 mb-6">
+                <div class="pixel-corners relative">
+                    <div class="pixel-border w-10 h-10 bg-pixel-purple flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-heading font-bold">VVS Store</h3>
+            </div>
+            <p class="text-gray-300 mb-6">
+                Plateforme premium pour l'achat et la vente de produits en ligne.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

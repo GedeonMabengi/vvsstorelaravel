@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Électronique - VVS Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pixel-blue': '#0d0f2e',
+                        'pixel-purple': '#4a1d96',
+                        'pixel-teal': '#00b4b3',
+                        'pixel-pink': '#e8368f',
+                        'pixel-gray': '#1a1c38',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-bg {
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%23000b23' fill-opacity='0.1'/%3E%3C/svg%3E");
+                background-size: 15px;
+            }
+
+            .pixel-border {
+                position: relative;
+                border: 2px solid transparent;
+            }
+
+            .pixel-border::before {
+                content: "";
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                z-index: -1;
+                background: linear-gradient(135deg, #e8368f, #4a1d96, #00b4b3);
+                mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                mask-composite: exclude;
+                -webkit-mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                padding: 2px;
+                border-radius: 0;
+            }
+
+            .pixel-corners::before, .pixel-corners::after {
+                content: "";
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                z-index: 10;
+            }
+
+            .pixel-corners::before {
+                top: 0;
+                left: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='0' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%234a1d96'/%3E%3Crect x='8' y='8' width='4' height='4' fill='%234a1d96'/%3E%3C/svg%3E");
+            }
+
+            .pixel-corners::after {
+                bottom: 0;
+                right: 0;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Crect x='0' y='8' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23e8368f'/%3E%3Crect x='8' y='0' width='4' height='4' fill='%23e8368f'/%3E%3C/svg%3E");
+            }
+
+            .pixel-image-frame {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .pixel-image-frame::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3Crect x='10' y='10' width='5' height='5' fill='%2300b4b3' fill-opacity='0.15'/%3E%3C/svg%3E");
+                z-index: 5;
+                pointer-events: none;
+            }
+
+            .pixel-divider {
+                height: 2px;
+                background: repeating-linear-gradient(90deg, #00b4b3, #00b4b3 4px, transparent 4px, transparent 8px);
+            }
+
+            .wallet-btn {
+                background: linear-gradient(90deg, #4a1d96 0%, #e8368f 100%);
+                transition: all 0.3s ease;
+            }
+
+            .wallet-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(232, 54, 143, 0.4);
+            }
+
+            .nav-link::after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 2px;
+                background: #00b4b3;
+                transition: width 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .product-card {
+                transition: all 0.3s ease;
+                background: rgba(26, 28, 56, 0.7);
+                border: 1px solid rgba(74, 29, 150, 0.3);
+            }
+
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+                border-color: rgba(0, 180, 179, 0.6);
+            }
+
+            .category-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(74, 29, 150, 0.2);
+                background: rgba(26, 28, 56, 0.5);
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px);
+                border-color: rgba(0, 180, 179, 0.5);
+                box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            }
+        }
+    </style>
+</head>
+<body class="bg-pixel-blue text-gray-200 font-sans min-h-screen">
+    <!-- Pixel Decorations -->
+    <div class="fixed top-20 left-5 w-6 h-6 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3Crect x=%228%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%234a1d96%22/%3E%3C/svg%3E');"></div>
+    <div class="fixed bottom-40 right-8 w-4 h-4 z-0" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 12 12%22%3E%3Crect x=%220%22 y=%228%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3Crect x=%228%22 y=%220%22 width=%224%22 height=%224%22 fill=%22%23e8368f%22/%3E%3C/svg%3E');"></div>
+
+    <!-- Header -->
+    <header class="pixel-bg border-b border-pixel-gray">
+        <div class="container mx-auto px-4 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="pixel-corners relative">
+                        <div class="pixel-border w-12 h-12 bg-pixel-purple flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h1 class="text-2xl font-heading font-bold bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">VVS Store</h1>
+                </div>
+
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Meilleur vente</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Dernière nouveauté</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Vente flash</a>
+                    <a href="#" class="nav-link text-lg font-medium hover:text-pixel-teal">Vendre chez VVS Store</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="px-5 py-2 rounded-lg font-medium text-white border-2 border-pixel-teal hover:bg-pixel-teal hover:bg-opacity-10 transition">
+                        Se connecter
+                    </button>
+                    <button class="wallet-btn px-5 py-2 rounded-lg font-medium text-white flex items-center">
+                        S'inscrire
+                    </button>
+                    <button class="md:hidden text-pixel-teal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Barre de recherche sous le header -->
+    <div class="pixel-bg border-b border-pixel-gray py-4">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center max-w-4xl mx-auto">
+                <div class="relative flex-1">
+                    <input type="text" placeholder="Rechercher un produit..."
+                           class="w-full px-5 py-3 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal focus:outline-none focus:ring-2 focus:ring-pixel-pink focus:border-transparent">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal absolute right-4 top-3.5"
+                         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <div class="flex items-center space-x-4 ml-6">
+                    <button class="p-3 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal hover:bg-opacity-80 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </button>
+                    <button class="p-3 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal hover:bg-opacity-80 transition">
+                        <span class="text-pixel-teal font-medium">FR/EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fil d'Ariane -->
+    <div class="container mx-auto px-4 py-6">
+        <nav class="flex" aria-label="Breadcrumb">
+            <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                <li class="inline-flex items-center">
+                    <a href="#" class="text-gray-400 hover:text-pixel-teal inline-flex items-center text-sm font-medium">
+                        <svg class="w-3 h-3 mr-2.5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 101-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
+                        Accueil
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center">
+                        <svg class="w-3 h-3 text-gray-400 mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <a href="#" class="text-gray-400 hover:text-pixel-teal text-sm font-medium">Catégories</a>
+                    </div>
+                </li>
+                <li aria-current="page">
+                    <div class="flex items-center">
+                        <svg class="w-3 h-3 text-gray-400 mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <span class="text-gray-200 text-sm font-medium">Électronique</span>
+                    </div>
+                </li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Bannière de catégorie -->
+    <section class="relative overflow-hidden py-16">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-pixel-purple to-pixel-blue opacity-80"></div>
+            <div class="absolute top-1/3 left-1/4 w-64 h-64 bg-pixel-teal rounded-full mix-blend-soft-light filter blur-3xl opacity-30"></div>
+            <div class="absolute bottom-1/3 right-1/4 w-56 h-56 bg-pixel-pink rounded-full mix-blend-soft-light filter blur-3xl opacity-30"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="pixel-corners relative mb-6">
+                        <span class="inline-block px-4 py-2 bg-pixel-gray text-pixel-teal font-medium rounded-lg">Électronique</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+                        Découvrez nos <br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-pixel-teal to-pixel-pink">Produits High-Tech</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 max-w-lg">
+                        Smartphones, casques, ordinateurs, accessoires... Trouvez l'appareil parfait pour vos besoins.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#produits" class="wallet-btn px-8 py-3 rounded-lg font-medium text-white text-lg">
+                            Voir les produits
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="pixel-image-frame pixel-border w-full max-w-md">
+                        <img src="https://images.unsplash.com/photo-1606813907291-e982f01398bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Électronique" class="w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sous-catégories -->
+    <!-- <section class="py-16"> -->
+        <!-- <div class="container mx-auto px-4"> -->
+            <!-- <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Sous-catégories</h2>
+                <div class="pixel-divider w-32 mx-auto my-6"></div>
+                <p class="text-gray-300 max-w-2xl mx-auto">
+                    Parcourez nos sous-catégories pour trouver exactement ce que vous cherchez.
+                </p>
+            </div> -->
+
+            <!-- <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"> -->
+                <!-- Sous-catégorie Smartphones -->
+                <!-- <div class="category-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame h-48">
+                        <img src="https://images.unsplash.com/photo-1606813907291-e982f01398bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Smartphones" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-heading font-bold mb-2">Smartphones</h3>
+                        <p class="text-gray-300 mb-4">Les derniers modèles et innovations.</p>
+                        <a href="#" class="wallet-btn px-6 py-2 rounded-lg font-medium text-white w-full block">
+                            Explorer
+                        </a>
+                    </div>
+                </div> -->
+
+                <!-- Sous-catégorie Casques -->
+                <!-- <div class="category-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame h-48">
+                        <img src="https://images.unsplash.com/photo-1546868871-759362bbe497?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Casques" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-heading font-bold mb-2">Casques Audio</h3>
+                        <p class="text-gray-300 mb-4">Son immersif et réduction de bruit.</p>
+                        <a href="#" class="wallet-btn px-6 py-2 rounded-lg font-medium text-white w-full block">
+                            Explorer
+                        </a>
+                    </div>
+                </div> -->
+
+                <!-- Sous-catégorie Ordinateurs -->
+                <!-- <div class="category-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame h-48">
+                        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Ordinateurs" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-heading font-bold mb-2">Ordinateurs</h3>
+                        <p class="text-gray-300 mb-4">Portables et fixes pour tous les usages.</p>
+                        <a href="#" class="wallet-btn px-6 py-2 rounded-lg font-medium text-white w-full block">
+                            Explorer
+                        </a>
+                    </div>
+                </div> -->
+
+                <!-- Sous-catégorie Accessoires -->
+                <!-- <div class="category-card rounded-xl overflow-hidden">
+                    <div class="pixel-image-frame h-48">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             alt="Accessoires" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-heading font-bold mb-2">Accessoires</h3>
+                        <p class="text-gray-300 mb-4">Chargeurs, coques, câbles et plus.</p>
+                        <a href="#" class="wallet-btn px-6 py-2 rounded-lg font-medium text-white w-full block">
+                            Explorer
+                        </a>
+                    </div>
+                </div> -->
+            <!-- </div> -->
+        <!-- </div> -->
+    <!-- </section> -->
+
+    <!-- Produits de la catégorie (section ancrée) -->
+    <section id="produits" class="py-16 bg-pixel-gray bg-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-2">Produits Électronique</h2>
+                    <p class="text-gray-300">Découvrez nos best-sellers et nouveautés en électronique.</p>
+                </div>
+            </div>
+
+            <!-- Filtres et tri -->
+            <div class="flex flex-col lg:flex-row gap-6 mb-12">
+                <!-- <div class="lg:w-1/4">
+                    <div class="pixel-border rounded-lg p-6 bg-pixel-gray bg-opacity-40">
+                        <h2 class="text-xl font-heading font-bold mb-6">Filtres</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="font-heading font-bold mb-3">Sous-catégories</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <input id="subcategory-smartphones" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="subcategory-smartphones" class="ml-2 text-sm font-medium text-gray-300">Smartphones</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="subcategory-casques" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="subcategory-casques" class="ml-2 text-sm font-medium text-gray-300">Casques Audio</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="subcategory-ordinateurs" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="subcategory-ordinateurs" class="ml-2 text-sm font-medium text-gray-300">Ordinateurs</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="subcategory-accessoires" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="subcategory-accessoires" class="ml-2 text-sm font-medium text-gray-300">Accessoires</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold mb-3">Prix</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <input id="price-0-200" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="price-0-200" class="ml-2 text-sm font-medium text-gray-300">0 € - 200 €</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="price-200-500" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="price-200-500" class="ml-2 text-sm font-medium text-gray-300">200 € - 500 €</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="price-500-1000" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="price-500-1000" class="ml-2 text-sm font-medium text-gray-300">500 € - 1000 €</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input id="price-1000-plus" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="price-1000-plus" class="ml-2 text-sm font-medium text-gray-300">1000 € et plus</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold mb-3">Notes</h3>
+                                <div class="space-y-2">
+                                    <div class="flex items-center">
+                                        <input id="rating-4" type="checkbox" class="rounded focus:ring-pixel-teal h-4 w-4 text-pixel-teal">
+                                        <label for="rating-4" class="ml-2 text-sm font-medium text-gray-300 flex items-center">
+                                            <svg class="w-3 h-3 text-pixel-teal mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                            4 étoiles et plus
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="lg:w-3/4">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-300">Trier par :</span>
+                            <select class="px-4 py-2 rounded-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal focus:outline-none focus:ring-2 focus:ring-pixel-pink">
+                                <option>Popularité</option>
+                                <option>Prix (croissant)</option>
+                                <option>Prix (décroissant)</option>
+                                <option>Meilleures notes</option>
+                                <option>Nouveautés</option>
+                            </select>
+                        </div>
+                        <div class="text-gray-300 mt-4 sm:mt-0">
+                            12 produits trouvés
+                        </div>
+                    </div>
+
+                    <!-- Grille de produits -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Produit 1 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1606813907291-e982f01398bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Smartphone X-Pro" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    599,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Smartphone X-Pro</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 6.7", 128 Go, Appareil photo 48 MP</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.8 (128)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 2 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1546868871-759362bbe497?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Casque NoiseX" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    199,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Casque NoiseX</h3>
+                                <p class="text-gray-300 text-sm mb-4">Réduction de bruit, Bluetooth 5.2, 30h d'autonomie</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.9 (214)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 3 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Montre FitTrack" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    249,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Montre FitTrack</h3>
+                                <p class="text-gray-300 text-sm mb-4">Suivi cardiaque, GPS intégré, Étanche 50m</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.7 (98)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 4 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Écouteurs AirPods" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    129,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Écouteurs AirPods</h3>
+                                <p class="text-gray-300 text-sm mb-4">Son immersif, 24h d'autonomie, Étui de charge</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.9 (342)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 5 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Smartphone Y-Pro" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    549,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Smartphone Y-Pro</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 6.5", 256 Go, Appareil photo 64 MP</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.7 (95)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 6 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Smartphone Z-Elite" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    699,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Smartphone Z-Elite</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 6.8", 512 Go, Appareil photo 108 MP</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.9 (142)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 7 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1589492477829-5e65395b66cc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Smartphone A-Max" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    499,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Smartphone A-Max</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 6.4", 128 Go, Appareil photo 48 MP</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.6 (87)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 8 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1598066937126-6dc92f9f7a89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Smartphone B-Lite" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    449,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Smartphone B-Lite</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 6.1", 64 Go, Appareil photo 32 MP</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.5 (72)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 9 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1603791233930-55d8adc9d57e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Enceinte Bluetooth" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    149,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Enceinte SoundWave</h3>
+                                <p class="text-gray-300 text-sm mb-4">Son 360°, 20h d'autonomie, Étanche IPX7</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.8 (112)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 10 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Ordinateur Portable" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    999,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Ordinateur UltraBook</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 15.6", 16 Go RAM, SSD 512 Go</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.9 (203)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 11 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Tablette Graphique" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    299,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Tablette Graphique Pro</h3>
+                                <p class="text-gray-300 text-sm mb-4">Écran 12", Stylet inclus, 8192 niveaux de pression</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.7 (89)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produit 12 -->
+                        <div class="product-card rounded-xl overflow-hidden">
+                            <div class="pixel-image-frame relative h-64">
+                                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                                     alt="Montre Connectée Elite" class="w-full h-full object-cover">
+                                <div class="absolute top-4 right-4 bg-pixel-purple px-3 py-1 rounded-lg text-sm font-medium">
+                                    349,99 €
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-heading font-bold mb-2">Montre Connectée Elite</h3>
+                                <p class="text-gray-300 text-sm mb-4">Suivi santé avancé, Écran AMOLED, 7 jours d'autonomie</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-pixel-teal font-medium">★ 4.9 (134)</span>
+                                </div>
+                                <div class="flex flex-col space-y-2">
+                                    <a href="produit.html" class="wallet-btn px-4 py-2 rounded-lg font-medium text-white text-center block">
+                                        Voir le produit
+                                    </a>
+                                    <button class="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full">
+                                        Ajouter au panier
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <nav class="inline-flex rounded-lg shadow">
+                            <button class="px-4 py-2 rounded-l-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-gray-300 hover:bg-opacity-80 transition">
+                                Précédent
+                            </button>
+                            <button class="px-4 py-2 bg-pixel-purple text-white border border-pixel-teal hover:bg-opacity-90 transition">
+                                1
+                            </button>
+                            <button class="px-4 py-2 bg-pixel-gray bg-opacity-60 border border-pixel-teal text-gray-300 hover:bg-opacity-80 transition">
+                                2
+                            </button>
+                            <button class="px-4 py-2 bg-pixel-gray bg-opacity-60 border border-pixel-teal text-gray-300 hover:bg-opacity-80 transition">
+                                3
+                            </button>
+                            <button class="px-4 py-2 rounded-r-lg bg-pixel-gray bg-opacity-60 border border-pixel-teal text-gray-300 hover:bg-opacity-80 transition">
+                                Suivant
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pixel-bg border-t border-pixel-gray pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center space-x-2 mb-6">
+                <div class="pixel-corners relative">
+                    <div class="pixel-border w-10 h-10 bg-pixel-purple flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-pixel-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-xl font-heading font-bold">VVS Store</h3>
+            </div>
+            <p class="text-gray-300 mb-6">
+                Plateforme premium pour l'achat et la vente de produits en ligne.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

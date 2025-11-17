@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-pixel-blue: #F2F2F2;
+  --color-pixel-light-blue: #4B3FCF;
+  --color-pixel-purple: #4a1d96;
+  --color-pixel-teal: #00b4b3;
+  --color-pixel-pink: #e8368f;
+  --color-pixel-gray: #1a1c38;
+}
+
+@layer utilities {
+  .heading-font {
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-pixel-blue {
+    color: var(--color-pixel-blue);
+  }
+  .bg-pixel-blue {
+    background-color: var(--color-pixel-blue);
+  }
+}
+
+        @layer utilities {
+
+            .wallet-btn {
+                background: linear-gradient(90deg, #4B3FCF 0%, #9e6FeF 100%);
+                transition: all 0.3s ease;
+            }
+
+            .wallet-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px #B8B8B8;
+            }
+
+            .nav-link::after {
+                content: '';
+                display: block;
+                width: 0;
+                height: 2px;
+                background: #00b4b3;
+                transition: width 0.3s;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .product-card {
+                transition: all 0.3s ease;
+                border: 1px solid #4B3FCF;
+            }
+
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+                border-color: rgba(0, 180, 179, 0.6);
+            }
+
+            .category-card {
+                transition: all 0.3s ease;
+                border: 1px solid rgba(74, 29, 150, 0.2);
+                color : #1C1C1C;
+            }
+
+            .category-card:hover {
+                transform: translateY(-5px);
+                border-color: rgba(0, 180, 179, 0.5);
+                box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            }
+        }
