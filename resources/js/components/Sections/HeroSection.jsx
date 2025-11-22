@@ -9,7 +9,7 @@ const HeroSection = () => {
             <div className="absolute bottom-1/3 right-1/4 w-56 h-56 bg-pixel-teal rounded-full mix-blend-soft-light filter blur-3xl opacity-30"></div>
         </div>
 
-        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
+        <div className="container mx-auto px-4 py-4 md:py-12 relative z-10">
             <div className="flex flex-col md:flex-row items-center">
                 <div className="md:w-1/2 mb-12 md:mb-0">
                      <h1 className="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight">

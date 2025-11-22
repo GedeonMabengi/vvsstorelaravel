@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
+import { X } from 'lucide-react';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -9,7 +10,7 @@ const Header = () => {
 
   return (
     <header className="border-b border-[#B8B8B8]">
-      <div className="container mx-auto px-4 py-5">
+      <div className="container mx-auto px-2 py-2 pb-1">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-2">
@@ -34,20 +35,20 @@ const Header = () => {
                 className="flex items-center text-sm rounded-full focus:outline-none"
                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
               >
-                <div className="h-8 w-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-full bg-gradient-to-r from-[#4B3FCF] to-[#9e6FeF] flex items-center justify-center">
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-100">
                     {auth.user.initials}
                   </span>
                 </div>
               </button>
               {profileDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg py-2 z-50">
+                <div className="absolute right-0 mt-2 w-48 bg-pixel-teal rounded-lg shadow-lg py-2 z-50">
                   <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
                     <div>
-                      <p className="font-medium text-gray-900 dark:text-gray-100">
+                      <p className="font-medium ">
                         {auth.user.name}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                      <p className="text-xs">
                         {auth.user.email}
                       </p>
                     </div>
@@ -61,31 +62,30 @@ const Header = () => {
                     </Link>
                   ) : (
                     <Link
-                      href="dashboard"
-                      className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
+                      href="/settings/profile"
+                      className="block px-4 py-2 hover:text-pixel-teal hover:bg-white text-white"
                     >
                       Mon compte
                     </Link>
                   )}
-                  <a
-                    href="#"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
-                  >
+                  {/* <a href="#"className="block px-4 py-2 hover:text-pixel-teal hover:bg-white text-white">
                     Mes commandes
-                  </a>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200"
-                  >
+                  </a> */}
+                  {/* <a href="#" className="block px-4 py-2 hover:text-pixel-teal hover:bg-white text-white">
                     Mes favoris
-                  </a>
+                  </a> */}
                   <Link
                     href="/logout"
                     method="post"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 border-t border-gray-100 dark:border-gray-700 text-[#ff3e00]"
+                    className="block mx-auto my-2 px-4 py-2 text-white bg-red-700 rounded-3xl border-2 border-gray-600"
                   >
                     Déconnexion
                   </Link>
+                  <button type="button"
+                  className='mx-auto my-2 block bg-white text-pixel-teal h-6 w-6 rounded-full'                 
+                  onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}>
+                    <X/>
+                  </button>
                 </div>
               )}
             </div>

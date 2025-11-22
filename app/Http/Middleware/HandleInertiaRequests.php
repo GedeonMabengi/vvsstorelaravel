@@ -62,7 +62,10 @@ class HandleInertiaRequests extends Middleware
                         'initials' => strtoupper(substr($request->user()->name, 0, 2)),
                         'email' => $request->user()->email,
                         'id' => $request->user()->id,
-                        'role' => $request->user()->getRoleNames()->implode(', ')
+                        'role' => $request->user()->getRoleNames()->implode(', '),
+                        'cartTotalsItems' => function () use ($request) {
+                            return \App\Models\Cart::where('user_id', $request->user()->id)->get()->count();
+                        }
                     ] : null
                 ];
             },

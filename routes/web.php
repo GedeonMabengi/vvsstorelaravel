@@ -28,8 +28,21 @@ Route::get('/nouveautes', [ProduitController::class, 'indexNewProducts'])->name(
 // lister les produits par categories
 Route::get('/categorie/{slug}', [ProduitController::class, 'parCategorie'])->name('categorie.produits');
 
+// Devenir vendeur
 Route::get('become-seller', [SellerController::class, 'indexBecomeSeller'])->name('/become-seller');
 Route::post('become-seller', [SellerController::class, 'transformeToSeller'])->name('/become-seller');
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+    Route::get('/cart/addToCart/{id}', [CartController::class, 'addToCart'])->name('cart.addToCart');
+    Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+    Route::get('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+    Route::post('/cart/checkout', [CartController::class, 'processCheckout'])->name('cart.processCheckout');
+    
+    Route::get('/buying/buynow/{id}', [BuyingController::class, 'buyNow'])->name('buy.now');
+});
 
 // -------------------------------------------------------------------
 
@@ -66,18 +79,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('reviews', [ReviewController::class, 'index'])->name('admin.reviews');
     Route::get('settings', [SettingController::class, 'index'])->name('admin.settings');
 });
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-    Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
-    Route::get('/cart/addToCart/{id}', [CartController::class, 'addToCart'])->name('cart.addToCart');
-    Route::post('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
-    Route::get('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
-    Route::post('/cart/checkout', [CartController::class, 'processCheckout'])->name('cart.processCheckout');
-    
-    Route::get('/buying/buynow/{id}', [BuyingController::class, 'buyNow'])->name('buy.now');
-});
-
 
 Route::post('/checkout', [\App\Http\Controllers\CheckoutController::class, 'store'])->name('checkout')->middleware('auth');
 

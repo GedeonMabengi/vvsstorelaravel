@@ -5,6 +5,11 @@ import InputError from '@/components/input-error';
 import { useFlash } from '@/Hooks/useFlash';
 
 const Login = ({ auth, status, canResetPassword }) => {
+
+  const { flash } = usePage().props as {
+      flash: { success?: string; error?: string };
+  };
+
   useFlash();
   const { data, setData, post, processing, errors } = useForm({
     email: '',

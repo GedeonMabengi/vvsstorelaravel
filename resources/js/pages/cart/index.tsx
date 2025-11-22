@@ -22,19 +22,6 @@ export default function Panier({ auth, cartItems }) {
     router.post(route('checkout.store'));
   };
   
-  // const handleCheckout = () => {
-  //   router.post(route('checkout.store'), {}, {
-  //     preserveScroll: true,
-  //     onSuccess: () => {
-  //       // Redirection vers CinetPay se fait côté backend
-  //     },
-  //     onError: (errors) => {
-  //       console.error('Erreur lors du paiement', errors);
-  //     },
-  //   });
-  // };
-  
-  // import { router } from '@inertiajs/react';
 
 const handleCheckout = () => {
   axios.post(route('checkout.store'))
@@ -50,7 +37,7 @@ const handleCheckout = () => {
     .catch(error => {
       console.error('Erreur lors de la tentative de paiement', error);
     });
-};
+  };
 
 
   return (

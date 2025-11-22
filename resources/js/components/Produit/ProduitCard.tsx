@@ -56,6 +56,7 @@ const ProduitCard = ({ product }: ProduitCardProps) => {
             href={`/cart/add/${product.id}`}
             className="px-4 py-2 rounded-lg font-medium text-white bg-pixel-purple hover:bg-opacity-90 transition w-full text-center"
             onClick={(e) => e.stopPropagation()}
+            method='post'
           >
             Ajouter au panier
           </Link>
